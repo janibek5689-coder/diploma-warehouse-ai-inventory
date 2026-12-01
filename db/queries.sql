@@ -36,10 +36,18 @@ LIMIT 3;
 
 -- Прецедент: Зарегистрировать движение товара (расход 20 шт молока со склада 1, пользователь 3)
 BEGIN TRANSACTION;
+
 INSERT INTO stock_movements (product_id, warehouse_id, user_id, type, quantity, created_at, comment)
-VALUES (1, 1, 3, 'OUT', 20, '2026-11-25', 'Отгрузка в магазин');
-UPDATE stock SET quantity = quantity - 20
+SELECT 1, 1, 3, 'OUT', 20, '2026-11-25', 'Отгрузка в магазин'
+WHERE EXISTS (
+    SELECT 1 FROM stock
+    WHERE product_id = 1 AND warehouse_id = 1 AND quantity >= 20
+);
+
+UPDATE stock
+SET quantity = quantity - 20
 WHERE product_id = 1 AND warehouse_id = 1 AND quantity >= 20;
+
 COMMIT;
 
 -- Прецедент: Управлять каталогом товаров (товары с категорией и поставщиком)
