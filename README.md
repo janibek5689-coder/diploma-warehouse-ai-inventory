@@ -19,16 +19,24 @@
 
 ## Диаграммалар
 
+### 1. Use Case
+![Use Case](diagrams/01-usecase.png)
+
+### 2. Class
+![Class](diagrams/02-class.png)
+
 ### 3. Activity: ИИ-чат-бот арқылы тауар қалдығы мен қозғалысын сұрау
 ![Activity](diagrams/03-activity.png)
+![Activity AI Chat](diagrams/03-activity-ai-chat.png)
 
 ### 4. Sequence: ИИ-чат-бот арқылы тауар қалдығы мен қозғалысын сұрау
 ![Sequence](diagrams/04-sequence.png)
+![Sequence AI Chat](diagrams/04-sequence-ai-chat.png)
 
 ### 5. ER диаграммасы
 ![ER](diagrams/05-er.png)
 
-Деректер қоры: `db/schema.sql`, `db/queries.sql`
+Деректер қоры: [schema.sql](db/schema.sql), [queries.sql](db/queries.sql)
 
 ### 6. Архитектура (C4)
 C4 диаграммалары жүйенің қандай бөліктерден тұратынын және олардың қалай өзара әрекеттесетінін көрсетеді.
