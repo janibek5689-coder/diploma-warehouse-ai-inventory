@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="C4 Container" id="c4-container">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="C4 Level 2 - Container: Warehouse AI Inventory System" style="text;html=0;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="0" width="700" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="manager" value="Warehouse / Store Manager&#xa;[Person]" style="rounded=1;whiteSpace=wrap;fillColor=#08427B;fontColor=#ffffff;strokeColor=#052E56;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="admin" value="System Administrator&#xa;[Person]" style="rounded=1;whiteSpace=wrap;fillColor=#08427B;fontColor=#ffffff;strokeColor=#052E56;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="230" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="auditor" value="Auditor&#xa;[Person]" style="rounded=1;whiteSpace=wrap;fillColor=#08427B;fontColor=#ffffff;strokeColor=#052E56;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="20" y="400" width="200" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="boundary" value="Warehouse AI Inventory System [Software System]" style="rounded=0;whiteSpace=wrap;fillColor=none;strokeColor=#444444;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=10;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="30" width="800" height="600" as="geometry"/>
+        </mxCell>
+        <mxCell id="web" value="Web Application (UI)&#xa;[Container: React + TypeScript, responsive PWA]&#xa;Dashboard, stock list, movement forms,&#xa;AI chat window, reports, admin screens" style="rounded=1;whiteSpace=wrap;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="410" y="120" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="api" value="Backend REST API&#xa;[Container: Python, FastAPI]&#xa;Authentication (JWT), role checks,&#xa;stock and movement business logic" style="rounded=1;whiteSpace=wrap;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="120" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="ai" value="AI Chatbot &amp; Analytics Service&#xa;[Container: Python, Strategy pattern]&#xa;Intent parsing, forecasting strategies,&#xa;stock analysis, LLM prompt building" style="rounded=1;whiteSpace=wrap;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="830" y="400" width="240" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="SQLite Database&#xa;[Container: SQLite 3, db/schema.sql]&#xa;10 tables: users, products, stock,&#xa;stock_movements, chat_messages, ..." style="shape=cylinder3;whiteSpace=wrap;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#2E6295;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="410" y="400" width="240" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="llm" value="External LLM / AI API&#xa;[External Software System]&#xa;Natural-language answers" style="rounded=1;whiteSpace=wrap;fillColor=#999999;fontColor=#ffffff;strokeColor=#6B6B6B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="410" width="220" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="Uses UI: stock, movements,&#xa;AI chat [HTTPS]" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;fontSize=11;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.2;" edge="1" parent="1" source="manager" target="web">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="Manages users and&#xa;roles [HTTPS]" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;fontSize=11;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="admin" target="web">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="Views reports and history&#xa;(read-only) [HTTPS]" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;fontSize=11;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" edge="1" parent="1" source="auditor" target="web">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c1" value="Calls API: login, stock,&#xa;movements, chat [HTTPS/JSON]" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;fontSize=11;strokeWidth=2;" edge="1" parent="1" source="web" target="api">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c2" value="Forwards chat questions and&#xa;analytics requests [HTTPS/JSON]" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;fontSize=11;strokeWidth=2;" edge="1" parent="1" source="api" target="ai">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c3" value="Reads and writes users, stock,&#xa;movements [SQL]" style="endArrow=block;html=1;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;strokeWidth=2;" edge="1" parent="1" source="api" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c4" value="Reads stock history for analysis;&#xa;saves chat messages [SQL]" style="endArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;fontSize=11;strokeWidth=2;" edge="1" parent="1" source="ai" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c5" value="Sends question and stock summary;&#xa;receives answer [HTTPS/JSON]" style="endArrow=block;startArrow=block;html=1;rounded=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=#ffffff;fontSize=11;strokeWidth=2;" edge="1" parent="1" source="ai" target="llm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
