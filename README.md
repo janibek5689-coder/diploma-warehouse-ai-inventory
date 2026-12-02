@@ -30,5 +30,20 @@
 
 Деректер қоры: `db/schema.sql`, `db/queries.sql`
 
-### 6. Архитектура
-![Architecture](diagrams/06-architecture.png)
+### 6. Архитектура (C4)
+C4 диаграммалары жүйенің қандай бөліктерден тұратынын және олардың қалай өзара әрекеттесетінін көрсетеді.
+
+**Context (1-деңгей):** Warehouse AI Inventory System, оның пайдаланушылары (Warehouse / Store Manager, System Administrator, Auditor) және сыртқы жүйе External LLM / AI API.
+![Context](diagrams/05-c4-context.png)
+
+**Container (2-деңгей):** Web Application (React), Backend REST API (FastAPI), AI Chatbot & Analytics Service (Python) және SQLite Database. Контейнерлер арасындағы байланыс HTTPS/JSON және SQL арқылы жүзеге асады.
+![Container](diagrams/05-c4-container.png)
+
+### 7. Интерфейс
+Сценарий: «ИИ чат-бот арқылы қалдықтарды, тауар қозғалысын және аналитиканы сұрау». Прототипте 8 экран және ортақ шағын дизайн-жүйе (түстер палитрасы, Inter қарпі, батырма, енгізу өрісі, карточка) бар.
+<!-- Figma сілтемесі мен 01-login.png ... 08-admin-users.png скриншоттары прототип дайын болғанда қосылады -->
+
+### 8. Сапа
+- Тест-кейстер: [tests.md](docs/tests.md)
+- Жобалау үлгісі (Strategy), STRIDE қауіпсіздік талдауы және өнімділік талаптары: [quality.md](docs/quality.md)
+- Үлгі коды: [code/forecast_strategy.py](code/forecast_strategy.py)
