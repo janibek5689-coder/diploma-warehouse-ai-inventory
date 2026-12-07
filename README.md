@@ -48,7 +48,7 @@ C4 диаграммалары жүйенің қандай бөліктерден
 ![Container](diagrams/05-c4-container.png)
 
 ### 7. Интерфейс
-Figma: https://www.figma.com/proto/EjiL5QUMd1ZX5TVzyUbPUi/Warehouse-System-Prototype?node-id=9-401&p=f&t=cPuGvvW2BOZHxiHG-1&scaling=contain&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=9%3A401
+Figma: https://www.figma.com/design/EjiL5QUMd1ZX5TVzyUbPUi/Warehouse-System-Prototype?node-id=0-1&t=1kvjsXmljeJdVdHN-1
 
 ![01-login](diagrams/ui/01-login.png)
 ![02-dashboard](diagrams/ui/02-dashboard.png)
