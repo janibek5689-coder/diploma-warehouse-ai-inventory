@@ -48,10 +48,20 @@ C4 диаграммалары жүйенің қандай бөліктерден
 ![Container](diagrams/05-c4-container.png)
 
 ### 7. Интерфейс
-Сценарий: «ИИ чат-бот арқылы қалдықтарды, тауар қозғалысын және аналитиканы сұрау». Прототипте 8 экран және ортақ шағын дизайн-жүйе (түстер палитрасы, Inter қарпі, батырма, енгізу өрісі, карточка) бар.
-<!-- Figma сілтемесі мен 01-login.png ... 08-admin-users.png скриншоттары прототип дайын болғанда қосылады -->
+Figma: https://www.figma.com/...твоя-ссылка
+
+![01-login](diagrams/ui/01-login.png)
+![02-dashboard](diagrams/ui/02-dashboard.png)
+![03-stock-list](diagrams/ui/03-stock-list.png)
+![04-stock-movement](diagrams/ui/04-stock-movement.png)
+![05-ai-chat](diagrams/ui/05-ai-chat.png)
+![06-ai-forecast](diagrams/ui/06-ai-forecast.png)
+![07-reports](diagrams/ui/07-reports.png)
+![08-admin-users](diagrams/ui/08-admin-users.png)
 
 ### 8. Сапа
-- Тест-кейстер: [tests.md](docs/tests.md)
-- Жобалау үлгісі (Strategy), STRIDE қауіпсіздік талдауы және өнімділік талаптары: [quality.md](docs/quality.md)
-- Үлгі коды: [code/forecast_strategy.py](code/forecast_strategy.py)
+Тест-кейстер: [tests.md](docs/tests.md)
+
+Жобалау үлгісі (Strategy), қауіпсіздік (STRIDE), өнімділік талаптары: [quality.md](docs/quality.md)
+
+Үлгінің коды: [code/forecast_strategy.py](code/forecast_strategy.py)
